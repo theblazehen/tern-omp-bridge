@@ -82,10 +82,10 @@ local function helpers(s)
 		if not view then return end
 		if view.pane then
 			if canvas_open(cx, view) then cx.layout:close(view.pane) end
-			drop_sheet(view)
 		else
 			effect(s, { type = "close", id = id })
 		end
+		drop_sheet(view)
 		s.views[id], s.handlers[id] = nil, nil
 	end
 	function omp.show(id, spec)
@@ -97,13 +97,7 @@ local function helpers(s)
 		assert(placement == "inline" or placement == "beside", "placement must be inline or beside")
 		local view = s.views[id]
 		if view and view.placement ~= placement then omp.close(id); view = nil end
-		if placement == "inline" then
-			-- omp installs the css as a stylesheet confined to its own surface.
-			effect(s, { type = "show", id = id, view = spec.view, title = spec.title, css = spec.css })
-			s.views[id] = { placement = placement }
-			return id
-		end
-		-- Canvas sheets are app-wide: selectors must start at the view's own root class.
+		-- Sheets are app-wide (omp 19 cannot confine one to its surface): selectors must start at the view's own root class.
 		local sheet = view and view.sheet
 		if spec.css then
 			if not sheet then
@@ -111,6 +105,11 @@ local function helpers(s)
 				sheet = "omp-" .. s.registration.id .. "-" .. s.sheet_count
 			end
 			tern.css(sheet, spec.css)
+		end
+		if placement == "inline" then
+			effect(s, { type = "show", id = id, view = spec.view, title = spec.title })
+			s.views[id] = { placement = placement, sheet = sheet }
+			return id
 		end
 		if view and canvas_open(cx, view) then
 			cx.canvas:set(view.pane, { view = spec.view, dock = spec.dock, title = spec.title, about = spec.about })
