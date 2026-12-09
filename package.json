@@ -1,6 +1,6 @@
 {
   "name": "tern-omp-bridge",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Gives omp agents a tern_exec tool that runs Luau in the live Tern window and shows native views inline or beside the pane",
   "type": "module",
   "license": "GPL-3.0-only",

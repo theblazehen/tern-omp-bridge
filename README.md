@@ -65,7 +65,8 @@ What an agent sends:
 
 ## Requirements and limits
 
-- Tested with Tern 0.9.5 and omp 18.12.5 on Linux. macOS should work through the `~/.cache/omp-tern/` fallback but is untested.
+- Requires omp 19.4.4 or later: the extension draws with omp's reactive `@oh-my-pi/pi-tui` and installs a view's CSS with its native stylesheet API. Tested with Tern 0.9.45 and omp 19.4.9 on Linux. macOS should work through the `~/.cache/omp-tern/` fallback but is untested.
+- Inline views appear only inside Tern; a session recorded there and resumed in a plain terminal shows the tool's text result, because the terminal cannot paint Tern-only kinds such as `el`.
 - The plugin only accepts registrations from panes that Tern lists as agents in the same window and daemon. A window launched with `TERN_DAEMON_SOCKET` matches that socket; otherwise it matches the default daemon's `daemon.sock`.
 - Scripts run with the full window API and are not sandboxed. Anything the agent sends runs as you.
 - Tern callbacks have a 50 ms budget. A script that blocks inside a timer can disable the plugin's timers, which also stops discovery, until Tern reloads the plugin.
